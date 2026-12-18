@@ -36,6 +36,17 @@ test.describe('Profile page', () => {
         });
     });
 
+    test('should proceed to summary if names are with dash', async () => {
+        await profilePage.fillProfile(
+            'a-a',
+            'b-b',
+            validUser.dob,
+            validUser.occupation,
+            validUser.interests,
+        );
+        await expect(profilePage.page).toHaveURL(process.env.SUMMARYPAGE as string);
+    });
+
     test('should contain profile logo and text next to it', async () => {
         await expect(profilePage.profileLogo).toBeVisible();
         await expect(profilePage.introMessage).toBeVisible();
@@ -62,6 +73,14 @@ test.describe('Profile page', () => {
     test('should display errors if first and last names have special symbol', async () => {
         await profilePage.fillFirstName('aa!');
         await profilePage.fillLastName('aa!');
+        await profilePage.submit();
+        await expect(profilePage.firstNameError).toBeVisible();
+        await expect(profilePage.lastNameError).toBeVisible();
+    });
+    
+    test('should display errors if first and last names have space in them', async () => {
+        await profilePage.fillFirstName('a a');
+        await profilePage.fillLastName('a a');
         await profilePage.submit();
         await expect(profilePage.firstNameError).toBeVisible();
         await expect(profilePage.lastNameError).toBeVisible();
