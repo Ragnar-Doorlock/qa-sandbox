@@ -9,11 +9,6 @@ export class ProfilePage extends BasePage {
     readonly lastNameInput: Locator;
     readonly dobInput: Locator;
     readonly occupationInput: Locator;
-    readonly interestManual: Locator;
-    readonly interestPerformance: Locator;
-    readonly interestAPI: Locator;
-    readonly interestAutomation: Locator;
-    readonly interestLocalization: Locator;
     readonly submitButton: Locator;
     readonly firstNameError: Locator;
     readonly lastNameError: Locator;
@@ -32,11 +27,6 @@ export class ProfilePage extends BasePage {
         this.lastNameInput = page.getByTestId('profile-last-name-input');
         this.dobInput = page.getByTestId('profile-dob-input');
         this.occupationInput = page.getByTestId('profile-occupation-select');
-        this.interestManual = page.getByTestId('interest-checkbox-manual');
-        this.interestPerformance = page.getByTestId('interest-checkbox-performance');
-        this.interestAPI = page.getByTestId('interest-checkbox-api');
-        this.interestAutomation = page.getByTestId('interest-checkbox-automation');
-        this.interestLocalization = page.getByTestId('interest-checkbox-localization');
         this.submitButton = page.getByTestId('profile-submit-button');
         this.firstNameError = page.getByTestId('profile-first-name-error');
         this.lastNameError = page.getByTestId('profile-last-name-error');
@@ -94,7 +84,7 @@ export class ProfilePage extends BasePage {
         await this.submitButton.click();
     }
 
-    private interestCheckbox(interest: Interest): Locator {
+    interestCheckbox(interest: Interest): Locator {
         return this.page.getByTestId(`interest-checkbox-${interest}`);
     }
 }
