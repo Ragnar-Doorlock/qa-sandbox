@@ -9,3 +9,7 @@ node_modules/
 
 .development.env
 /tests/example-spec.ts
+# .NET tests
+dotnet-tests/**/bin/
+dotnet-tests/**/obj/
+dotnet-tests/**/TestResults/

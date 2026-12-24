@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- C# equivalent of the `use` / `projects` part of playwright.config.ts -->
+<RunSettings>
+  <NUnit>
+    <NumberOfTestWorkers>4</NumberOfTestWorkers>
+  </NUnit>
+  <Playwright>
+    <!-- chromium | webkit | firefox -->
+    <BrowserName>chromium</BrowserName>
+    <LaunchOptions>
+      <Headless>true</Headless>
+    </LaunchOptions>
+    <ExpectTimeout>5000</ExpectTimeout>
+  </Playwright>
+</RunSettings>
