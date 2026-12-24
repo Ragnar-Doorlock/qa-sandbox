@@ -31,8 +31,7 @@ test.describe('Forgot password page', () => {
     });
     
     test('should display error if email field contains not email', async () => {
-        await forgotPasswordPage.fillEmail('definitely-not-email');
-        await forgotPasswordPage.submitButton.click();
+        await forgotPasswordPage.resetPassword('definitely-not-email');
         await expect(forgotPasswordPage.emailError).toBeVisible();
     });
 });
