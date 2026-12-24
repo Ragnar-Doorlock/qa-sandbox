@@ -26,8 +26,7 @@ test.describe('Forgot password page', () => {
     });
     
     test('should display error if email is incorrect', async () => {
-        await forgotPasswordPage.fillEmail('some-email@gmail.com');
-        await forgotPasswordPage.submitButton.click();
+        await forgotPasswordPage.resetPassword('some-email@gmail.com');
         await expect(forgotPasswordPage.emailError).toBeVisible();
     });
     
