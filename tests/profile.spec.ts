@@ -87,7 +87,7 @@ test.describe('Profile page', () => {
     });
 
     //will FAIL
-    test('should display error if date is more that current date', async () => {
+    test('should display error if date is more than current date', async () => {
         await profilePage.fillDob('2039-11-12');
         await profilePage.submit();
         await expect(profilePage.dobError).toBeVisible();

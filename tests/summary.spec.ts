@@ -63,7 +63,6 @@ test.describe('Summary page', () => {
         });
     });
     
-
     test.describe('Without local storage', () => {
         test.beforeEach(async () => {
             await summaryPage.goto();
